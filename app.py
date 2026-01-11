@@ -11,8 +11,8 @@ scaler = pickle.load(open('scaling.pkl', 'rb'))
 def index():
     return render_template('home.html')
 
-@app.route('/predict', methods=['POST'])
-def predict():
+@app.route('/predict_api', methods=['POST'])
+def predict_api():
     data = request.json['data']
     print(data)
     print(np.array(list(data.values())).reshape(1,-1))
@@ -21,6 +21,15 @@ def predict():
     prediction = regmodel.predict(new_data)
     print(prediction[0])
     return jsonify({'prediction': prediction[0]})
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    data=[float(x) for x in request.form.values()]
+    final_output=scaler.transform(np.array(data).reshape(1,-1))
+    print(final_output)
+    prediction=regmodel.predict(final_output)[0]
+    return render_template('home.html', prediction_text="House price prediction is {}".format(prediction))
+
 
 if __name__ == '__main__':
     app.run(debug=True)

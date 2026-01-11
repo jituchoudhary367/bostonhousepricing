@@ -1,14 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Boston House Price Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Arimo:400,700" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Arimo', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login {
+            width: 90%;
+            max-width: 900px;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        input {
+            padding: 14px 14px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            transition: 0.2s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 2px rgba(147, 249, 185, 0.7);
+        }
+
+        button {
+            grid-column: span 3;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1d976c, #93f9b9);
+            color: #033;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .prediction {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #93f9b9;
+        }
+
+        @media (max-width: 900px) {
+            form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            button {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 520px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                grid-column: span 1;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Home</h1>
+
+    <div class="login">
+        <h1>Boston House Price Prediction</h1>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <input type="text" name="CRIM" placeholder="CRIM" required>
+            <input type="text" name="ZN" placeholder="ZN" required>
+            <input type="text" name="INDUS" placeholder="INDUS" required>
+
+            <input type="text" name="CHAS" placeholder="CHAS" required>
+            <input type="text" name="NOX" placeholder="NOX" required>
+            <input type="text" name="RM" placeholder="RM" required>
+
+            <input type="text" name="Age" placeholder="AGE" required>
+            <input type="text" name="DIS" placeholder="DIS" required>
+            <input type="text" name="RAD" placeholder="RAD" required>
+
+            <input type="text" name="TAX" placeholder="TAX" required>
+            <input type="text" name="PTRATIO" placeholder="PTRATIO" required>
+            <input type="text" name="B" placeholder="B" required>
+
+            <input type="text" name="LSTAT" placeholder="LSTAT" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="prediction">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+
 </body>
 
 </html>
