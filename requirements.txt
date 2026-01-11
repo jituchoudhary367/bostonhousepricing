@@ -6,4 +6,4 @@ scipy
 joblib
 matplotlib
 seaborn
-pickle
+django
